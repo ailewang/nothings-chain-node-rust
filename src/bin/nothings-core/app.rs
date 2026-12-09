@@ -333,33 +333,22 @@ impl eframe::App for App {
     }
 }
 
-/// The Nothings mark: four quarters around a cross-shaped gap, drawn in the text colour.
-/// Geometry from `logotype-website.svg` (a 45.87-unit square).
+/// The Nothings mark, the same picture as the icon of the program.
 fn logo(ui: &mut egui::Ui, size: f32) {
     let (rect, _) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover());
-    let unit = size / 45.87;
-    let (gap0, gap1, full) = (21.5, 24.37, 45.87);
-    let (outer, inner) = (17.91, 3.59);
-    // (x0, y0, x1, y1, corner radii top-left, top-right, bottom-right, bottom-left)
-    let quarters = [
-        (0.0, 0.0, gap0, gap0, [outer, 0.0, inner, 0.0]),
-        (gap1, 0.0, full, gap0, [0.0, outer, 0.0, inner]),
-        (0.0, gap1, gap0, full, [0.0, inner, 0.0, outer]),
-        (gap1, gap1, full, full, [inner, 0.0, 0.0, 0.0]),
-    ];
-    let color = pal(ui).text;
-    for (x0, y0, x1, y1, radii) in quarters {
-        let corners = [(x0, y0, 180.0f32), (x1, y0, 270.0), (x1, y1, 0.0), (x0, y1, 90.0)];
-        let mut points = Vec::new();
-        for ((cx, cy, start), r) in corners.into_iter().zip(radii) {
-            // the centre of each rounding sits `r` inside the corner
-            let (ox, oy) = (if cx == x0 { cx + r } else { cx - r }, if cy == y0 { cy + r } else { cy - r });
-            for step in 0..=8 {
-                let a = (start + 90.0 * step as f32 / 8.0).to_radians();
-                points.push(rect.min + egui::vec2(ox + r * a.cos(), oy + r * a.sin()) * unit);
-            }
-        }
-        ui.painter().add(egui::Shape::convex_polygon(points, color, egui::Stroke::NONE));
+    let id = egui::Id::unique("nothings-logo");
+    let texture = ui.ctx().data(|d| d.get_temp::<egui::TextureHandle>(id)).or_else(|| {
+        let icon = eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/nothings-core-icon.png")).ok()?;
+        let image = egui::ColorImage::from_rgba_unmultiplied([icon.width as usize, icon.height as usize], &icon.rgba);
+        // Drawn far smaller than its file, so mipmaps keep the thin lines even.
+        let options = egui::TextureOptions { mipmap_mode: Some(egui::TextureFilter::Linear), ..egui::TextureOptions::LINEAR };
+        let texture = ui.ctx().load_texture("nothings-logo", image, options);
+        ui.ctx().data_mut(|d| d.insert_temp(id, texture.clone()));
+        Some(texture)
+    });
+    if let Some(texture) = texture {
+        let whole = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
+        ui.painter().image(texture.id(), rect, whole, egui::Color32::WHITE);
     }
 }
 
@@ -446,7 +435,7 @@ impl App {
     fn setup(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let p = pal(ui);
         ui.horizontal(|ui| {
-            brand(ui, 18.0);
+            brand(ui, 24.0);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| self.prefs(ui));
         });
         ui.add_space(28.0);
@@ -871,7 +860,7 @@ impl App {
             Self::drag_area(ui, bar);
             ui.horizontal(|ui| {
                 ui.set_min_height(56.0);
-                brand(ui, 20.0);
+                brand(ui, 28.0);
                 ui.add_space(16.0);
                 if width >= NARROW {
                     self.tabs(ui);

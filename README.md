@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/logo.png" width="160" alt="Nothings (NTH) coin icon">
+</p>
+
 # Nothings
 
 Nothings is a cryptocurrency, built like Bitcoin, that is designed to stay safe when quantum
