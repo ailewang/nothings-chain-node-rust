@@ -38,8 +38,11 @@ Done:
 - Signatures are ML-DSA-87 + SLH-DSA-SHA2-256s, both quantum-safe (since 2026-12-08; before
   that Ed25519 + ML-DSA-44). The ML-DSA code is tested on its portable and x86 AVX2 paths
   (Intel Core i5-14600KF) and checked byte for byte against a second, independent
-  implementation (`tests/mldsa_crosscheck.rs`). Its ARM (NEON) path was tested natively with
-  ML-DSA-44 and runs in the tests on any ARM machine, but has not been run with ML-DSA-87 yet ([#11](https://github.com/ailewang/nothings-chain-node-rust/issues/11)).
+  implementation (`tests/mldsa_crosscheck.rs`). Its ARM (NEON) path runs in the tests on any ARM machine; with
+  ML-DSA-87 the whole test suite (304 tests, including the cross-check) passed on an Apple M4
+  under macOS on 2026-12-09 ([#11](https://github.com/ailewang/nothings-chain-node-rust/issues/11)).
+  According to that report, in the ML-DSA library used (libcrux 0.0.12) the NEON code covers the SHAKE sampling; the
+  polynomial arithmetic has only portable and x86 AVX2 versions.
   SLH-DSA has no second implementation to compare with in this repository yet ([#6](https://github.com/ailewang/nothings-chain-node-rust/issues/6)).
 - Continuous integration: formatting, lints and every test on Linux and Windows for every
   change (`.github/workflows/ci.yml`).
