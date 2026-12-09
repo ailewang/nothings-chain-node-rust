@@ -1,5 +1,12 @@
 # Changes
 
+## 0.3.1 (2026-12-10)
+
+- A new Nothings coin icon: the program file, the window and task bar, the header of Nothings
+  Core and the README.
+- Nothing else changes in the programs: 0.3.1 works with 0.3.0 and 0.2.0 on the network as
+  described below.
+
 ## 0.3.0 (2026-12-09)
 
 Compatible with 0.2.0 on the network: same genesis, same chain folder, same wallet files.
