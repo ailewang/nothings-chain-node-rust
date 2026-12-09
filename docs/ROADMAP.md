@@ -57,6 +57,8 @@ Done:
 Open:
 
 - Coverage-guided fuzzing (`cargo fuzz`, needs the nightly toolchain, easiest on Linux).
+- `serde`, `serde_derive` and `serde_core` 1.0.229 in `Cargo.lock` are yanked (`cargo deny` warns);
+  move to a current release with `cargo update -p serde` and a green CI run.
 - A reproducible build ([#4](https://github.com/ailewang/nothings-chain-node-rust/issues/4)).
 - A full review of the network code (peer handling, sync, relay limits).
 - A decision about majority mining power (checkpoints, a maximum reorganisation depth, merged
@@ -85,6 +87,9 @@ same moment. Before a date is set:
     single address, 1,500 payments relayed to all three in seconds and mined, a machine
     switched off hard, a node restarted while its peer was gone, a full reboot, and a Windows
     node joining them.
+  - 0.2.0 to 0.3.0 on one of these machines (2026-12-09): the published 0.2.0 made a regtest
+    chain and wallet, 0.3.0 opened the same folder with the same height, balance and history,
+    and sent payments at slow and fast fee; a bad fee was refused.
 
   Both were run with the earlier Ed25519 + ML-DSA-44 signatures (payments about 4 KB). With
   ML-DSA-87 + SLH-DSA payments are about 37 KB and take about 0.4 s to sign, so these tests,
